@@ -1,0 +1,1488 @@
+<!doctype html>
+<html lang="fr" data-display-style="italic" data-reveal="rise" data-dark="1" data-vignette="0" data-scanlines="0" data-mood="default">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LocaBoost Pro — Pour les agences immobilières</title>
+<meta name="description" content="LocaBoost Pro analyse, score et classe automatiquement les dossiers de location. Vérifiez un dossier en 90 secondes, pas en 30 minutes." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<style>
+  :root {
+    --bg-0: oklch(0.14 0.008 60);
+    --bg-1: oklch(0.17 0.010 60);
+    --bg-2: oklch(0.20 0.012 60);
+    --bg-3: oklch(0.24 0.014 60);
+    --line: oklch(0.30 0.012 60);
+    --line-soft: oklch(0.24 0.010 60);
+    --text: oklch(0.96 0.005 80);
+    --text-mute: oklch(0.72 0.010 70);
+    --text-dim: oklch(0.55 0.012 70);
+    --gold: oklch(0.82 0.115 78);
+    --gold-2: oklch(0.72 0.120 65);
+    --gold-deep: oklch(0.55 0.105 60);
+    --green: oklch(0.78 0.13 145);
+    --amber: oklch(0.80 0.14 75);
+    --red: oklch(0.70 0.18 25);
+  }
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-base: 16px;
+    --tracking: 0em;
+    --radius: 4px;
+    --radius-lg: 8px;
+    --density: 1;
+    --bw: 1px;
+    --grain-opacity: 0.035;
+    --glow: 0.5;
+    --motion: 1;
+    --btn-text: oklch(0.18 0.02 60);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background: var(--bg-0); color: var(--text); font-family: var(--font-body); -webkit-font-smoothing: antialiased; transition: background .4s ease, color .4s ease; }
+  body { font-size: var(--font-base); line-height: 1.55; letter-spacing: var(--tracking); position: relative; }
+  .serif { font-family: var(--font-display); font-weight: 400; letter-spacing: calc(-0.01em + var(--tracking)); }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  html[data-display-style="italic"] .serif { font-style: italic; }
+  html[data-display-style="roman"] .serif { font-style: normal; }
+  html[data-display-style="caps"] .serif { font-style: normal; text-transform: uppercase; letter-spacing: 0.04em; }
+  html[data-italic-accents="0"] .serif em,
+  html[data-italic-accents="0"] em.serif { font-style: normal; }
+  html[data-upper-head="1"] h1, html[data-upper-head="1"] h2, html[data-upper-head="1"] h3 { text-transform: uppercase; letter-spacing: 0.06em; }
+
+  section { padding-top: calc(96px * var(--density)); padding-bottom: calc(96px * var(--density)); }
+
+  .btn-ghost, [class*="border"] { border-width: var(--bw); }
+
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9998;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
+    opacity: 0; transition: opacity .4s ease;
+  }
+  html[data-vignette="1"] body::after { opacity: 1; }
+  html[data-dark="0"] body::after { background: radial-gradient(ellipse at center, transparent 40%, rgba(40,30,20,0.18) 100%); }
+
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+    background: repeating-linear-gradient(0deg,
+      rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px,
+      transparent 1px, transparent 3px);
+    opacity: 0; transition: opacity .3s ease; mix-blend-mode: multiply;
+  }
+  html[data-scanlines="1"] body::before { opacity: 1; }
+
+  .gold-text { filter: drop-shadow(0 0 calc(20px * var(--glow)) oklch(0.78 0.13 75 / calc(0.35 * var(--glow)))); }
+  .btn-primary { box-shadow:
+    0 1px 0 oklch(0.95 0.08 85) inset,
+    0 12px 30px -12px oklch(0.55 0.12 65 / calc(0.5 * var(--glow))),
+    0 0 calc(40px * var(--glow)) oklch(0.78 0.13 75 / calc(0.25 * var(--glow))) !important;
+  }
+
+  html[data-dark="0"] .btn-primary { color: var(--btn-text); }
+  html[data-dark="0"] .grain { opacity: 0.6; }
+
+  html[data-mood="brutalist"] { --radius: 0px !important; --radius-lg: 0px !important; --bw: 2px !important; }
+  html[data-mood="brutalist"] .btn-primary,
+  html[data-mood="brutalist"] .btn-ghost { border-radius: 0 !important; }
+  html[data-mood="brutalist"] .btn-primary { background: var(--gold) !important; box-shadow: 4px 4px 0 var(--text) !important; color: var(--btn-text) !important; }
+  html[data-mood="brutalist"] .btn-ghost { border: 2px solid var(--text) !important; }
+
+  html[data-mood="cyber"] .btn-primary { background: linear-gradient(180deg, var(--gold), var(--gold-2)) !important; }
+  html[data-mood="cyber"] .gold-text { filter: drop-shadow(0 0 calc(24px * var(--glow)) oklch(0.85 0.18 170 / 0.6)); }
+  html[data-mood="cyber"] .mono { color: var(--gold); }
+
+  .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  .gold-text {
+    background: linear-gradient(180deg, oklch(0.92 0.08 80) 0%, oklch(0.72 0.13 70) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hairline { height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+
+  .grain { position: relative; }
+  .grain::before {
+    content:""; position: absolute; inset: 0; pointer-events: none; opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+    mix-blend-mode: overlay;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px;
+    background: linear-gradient(180deg, oklch(0.86 0.115 80), oklch(0.72 0.125 68));
+    color: oklch(0.18 0.02 60); font-weight: 600; font-size: 14px; letter-spacing: 0.01em;
+    border-radius: var(--radius); transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 1px 0 oklch(0.95 0.08 85) inset, 0 12px 30px -12px oklch(0.55 0.12 65 / 0.5);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 1px 0 oklch(0.95 0.08 85) inset, 0 18px 40px -12px oklch(0.6 0.13 65 / 0.65); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px;
+    border: 1px solid var(--line); border-radius: var(--radius); font-size: 14px; font-weight: 500;
+    color: var(--text); transition: border-color .2s, background .2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); background: oklch(0.20 0.015 60); }
+
+  .reveal { opacity: 0; transition: opacity calc(.9s / var(--motion)) ease, transform calc(.9s / var(--motion)) ease; }
+  html[data-reveal="rise"] .reveal { transform: translateY(16px); }
+  html[data-reveal="fade"] .reveal { transform: none; }
+  html[data-reveal="slide"] .reveal { transform: translateX(-24px); }
+  html[data-reveal="scale"] .reveal { transform: scale(0.96); }
+  html[data-reveal="none"] .reveal { opacity: 1; transform: none; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .nav-link {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    line-height: 1.15;
+    color: var(--text-mute);
+    transition: color .2s;
+  }
+  .nav-link:hover { color: var(--text); }
+  .tr-top, .tr-bot { display: flex; }
+  .tr-bot { position: absolute; top: 0; left: 0; }
+  .tr-top span, .tr-bot span { display: inline-block; transition: transform .25s ease-in-out; }
+  .tr-bot span { transform: translateY(110%); }
+  .nav-link:hover .tr-top span { transform: translateY(-110%); }
+  .nav-link:hover .tr-bot span  { transform: translateY(0); }
+
+  @keyframes pulseRing {
+    0%   { box-shadow: 0 0 0 0   oklch(0.78 0.12 75 / 0.5); }
+    100% { box-shadow: 0 0 0 14px oklch(0.78 0.12 75 / 0); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+  @keyframes scrollUp {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+  }
+  @keyframes shine {
+    0%   { background-position: 0% 0%; }
+    50%  { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+  }
+  .shine-card { position: relative; }
+  .shine-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    padding: 1px;
+    background-image: radial-gradient(
+      transparent, transparent,
+      oklch(0.88 0.12 82),
+      oklch(0.82 0.115 78),
+      oklch(0.72 0.12 65),
+      oklch(0.55 0.10 60),
+      transparent, transparent
+    );
+    background-size: 300% 300%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: shine 8s infinite linear;
+    will-change: background-position;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+
+  section { will-change: transform; transform-origin: top center; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr !important; }
+    .hero-visual { display: none; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="particles-bg" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+  <div id="root" style="position:relative;z-index:1;"></div>
+
+  <script>
+  (function(){
+    const canvas = document.getElementById('particles-bg');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+    const COUNT = 90;
+
+    function resize(){
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function rand(min, max){ return Math.random()*(max-min)+min; }
+
+    for(let i=0;i<COUNT;i++){
+      particles.push({
+        x: rand(0,W), y: rand(0,H),
+        r: rand(0.5, 2.2),
+        vx: rand(-0.18, 0.18),
+        vy: rand(-0.18, 0.18),
+        alpha: rand(0.08, 0.45)
+      });
+    }
+
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(212,175,95,${p.alpha})`;
+        ctx.fill();
+        p.x += p.vx;
+        p.y += p.vy;
+        if(p.x < -5) p.x = W+5;
+        if(p.x > W+5) p.x = -5;
+        if(p.y < -5) p.y = H+5;
+        if(p.y > H+5) p.y = -5;
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+  </script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    /* ── Logo ─────────────────────────────────────────────────────────── */
+    function Logo() {
+      return (
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect x="1" y="1" width="26" height="26" rx="4" stroke="url(#lg)" strokeWidth="1"/>
+          <path d="M8 18 L8 10 L11 10 L11 15.5 L16 15.5 L16 18 Z" fill="url(#lg)"/>
+          <path d="M17 10 L20 10 L20 13 L17 13 Z M17 14.5 L20 14.5 L20 18 L17 18 Z" fill="url(#lg)" opacity="0.7"/>
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="28" y2="28">
+              <stop stopColor="oklch(0.92 0.10 80)"/>
+              <stop offset="1" stopColor="oklch(0.65 0.12 65)"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      );
+    }
+
+    /* ── Animated nav link ───────────────────────────────────────────── */
+    function NavLink({ href, children }) {
+      const S = 0.032;
+      const letters = children.split('');
+      const mid = (letters.length - 1) / 2;
+      return (
+        <a href={href} className="nav-link">
+          <span className="tr-top">
+            {letters.map((l, i) => (
+              <span key={i} style={{ transitionDelay: `${(S * Math.abs(i - mid)).toFixed(3)}s` }}>
+                {l === ' ' ? ' ' : l}
+              </span>
+            ))}
+          </span>
+          <span className="tr-bot">
+            {letters.map((l, i) => (
+              <span key={i} style={{ transitionDelay: `${(S * Math.abs(i - mid)).toFixed(3)}s` }}>
+                {l === ' ' ? ' ' : l}
+              </span>
+            ))}
+          </span>
+        </a>
+      );
+    }
+
+    /* ── Nav ──────────────────────────────────────────────────────────── */
+    function Nav() {
+      const [scrolled, setScrolled] = useState(false);
+      useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 20);
+        window.addEventListener('scroll', onScroll);
+        return () => window.removeEventListener('scroll', onScroll);
+      }, []);
+
+      return (
+        <nav style={{
+          position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
+          background: scrolled ? 'oklch(0.14 0.008 60 / 0.85)' : 'transparent',
+          backdropFilter: scrolled ? 'blur(18px) saturate(160%)' : 'none',
+          borderBottom: scrolled ? '1px solid var(--line-soft)' : '1px solid transparent',
+          transition: 'all .35s ease'
+        }}>
+          <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 72 }}>
+            <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <Logo />
+              <span style={{ fontFamily: 'Fraunces', fontSize: 20, fontWeight: 500, letterSpacing: '-0.01em' }}>LocaBoost</span>
+              <span style={{
+                marginLeft: 8, fontSize: 10, fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase',
+                color: 'var(--gold)', padding: '3px 8px', border: '1px solid oklch(0.55 0.10 70 / 0.5)', borderRadius: 2
+              }}>Pro</span>
+            </a>
+            <div className="nav-links" style={{ display: 'flex', alignItems: 'center', gap: 36, fontSize: 14, color: 'var(--text-mute)' }}>
+              <NavLink href="#fonctionnement">Fonctionnement</NavLink>
+              <NavLink href="#scoring">Scoring IA</NavLink>
+              <NavLink href="#roi">ROI</NavLink>
+              <NavLink href="#tarifs">Tarifs</NavLink>
+              <a href="https://locaboost-immo.fr" style={{ fontSize: 13, color: 'var(--text-dim)' }}>Particuliers ↗</a>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <a href="https://locaboost-immo.fr" style={{ fontSize: 14, color: 'var(--text-mute)' }}>Connexion</a>
+              <a href="#demo" className="btn-primary" style={{ padding: '10px 18px', fontSize: 13 }}>
+                Demander une démo
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </nav>
+      );
+    }
+
+    /* ── HeroVisual sub-components ────────────────────────────────────── */
+    function DossierRow({ d, active }) {
+      return (
+        <div style={{
+          display: 'grid', gridTemplateColumns: '32px 1fr auto auto', gap: 14, alignItems: 'center',
+          padding: '12px 4px', borderBottom: '1px solid var(--line-soft)',
+          background: active ? 'oklch(0.22 0.014 60 / 0.5)' : 'transparent',
+          transition: 'background .4s ease', borderRadius: 4
+        }}>
+          <div style={{
+            width: 32, height: 32, borderRadius: 4,
+            background: 'oklch(0.24 0.014 60)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: 12, fontWeight: 500, color: 'var(--text-mute)',
+            border: '1px solid var(--line-soft)'
+          }}>{d.name.split(' ').map(s => s[0]).join('')}</div>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 500 }}>{d.name}</div>
+            <div className="mono" style={{ fontSize: 11, color: 'var(--text-dim)', marginTop: 1 }}>5 docs · CDI · {d.score >= 70 ? 'garant ✓' : 'sans garant'}</div>
+          </div>
+          <div style={{
+            fontSize: 11, padding: '3px 9px', borderRadius: 99,
+            color: d.color, border: `1px solid ${d.color}`,
+            background: 'transparent', opacity: 0.9
+          }}>{d.status}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 60, justifyContent: 'flex-end' }}>
+            <div className="serif" style={{ fontSize: 22, fontWeight: 400, color: d.color, lineHeight: 1 }}>{d.score}</div>
+            <div className="mono" style={{ fontSize: 10, color: 'var(--text-dim)' }}>/100</div>
+          </div>
+        </div>
+      );
+    }
+
+    function FloatingBadge({ style }) {
+      return (
+        <div style={{
+          position: 'absolute', zIndex: 2,
+          background: 'oklch(0.20 0.012 60 / 0.95)',
+          border: '1px solid var(--line)', borderRadius: 8,
+          padding: '12px 16px', backdropFilter: 'blur(10px)',
+          boxShadow: '0 20px 40px -20px black',
+          ...style
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{
+              width: 28, height: 28, borderRadius: 4,
+              background: 'oklch(0.30 0.06 145 / 0.3)', color: 'var(--green)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center'
+            }}>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.5 L6 10 L11 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </div>
+            <div>
+              <div className="mono" style={{ fontSize: 10, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Temps gagné / bien</div>
+              <div className="serif" style={{ fontSize: 18, marginTop: 2 }}>4 h 20</div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function FloatingTime({ style }) {
+      return (
+        <div style={{
+          position: 'absolute', zIndex: 2,
+          background: 'oklch(0.20 0.012 60 / 0.95)',
+          border: '1px solid var(--line)', borderRadius: 8,
+          padding: '12px 16px', backdropFilter: 'blur(10px)',
+          boxShadow: '0 20px 40px -20px black',
+          ...style
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{
+              width: 28, height: 28, borderRadius: 4,
+              background: 'oklch(0.30 0.06 65 / 0.3)', color: 'var(--gold)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center'
+            }}>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 11 L5 8 L8 10 L12 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </div>
+            <div>
+              <div className="mono" style={{ fontSize: 10, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Impayés détectés</div>
+              <div className="serif" style={{ fontSize: 18, marginTop: 2 }}>−68 %</div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function HeroVisual() {
+      const [tick, setTick] = useState(0);
+      useEffect(() => {
+        const id = setInterval(() => setTick(t => t + 1), 2200);
+        return () => clearInterval(id);
+      }, []);
+
+      const dossiers = [
+        { name: 'Marie L.',  score: 92, status: 'Excellent', color: 'var(--green)' },
+        { name: 'Thomas D.', score: 78, status: 'Solide',    color: 'var(--gold)'  },
+        { name: 'Sophie B.', score: 64, status: 'Moyen',     color: 'var(--amber)' },
+        { name: 'Karim H.',  score: 41, status: 'Risque',    color: 'var(--red)'   },
+      ];
+
+      const active = tick % dossiers.length;
+
+      return (
+        <div className="hero-visual" style={{ position: 'relative' }}>
+          <div style={{
+            position: 'absolute', inset: '-40px', borderRadius: 24,
+            background: 'radial-gradient(ellipse at 50% 50%, oklch(0.55 0.10 65 / 0.25) 0%, transparent 70%)',
+            filter: 'blur(40px)', zIndex: 0
+          }}></div>
+
+          <div style={{
+            position: 'relative', zIndex: 1,
+            background: 'linear-gradient(180deg, oklch(0.19 0.012 60), oklch(0.16 0.010 60))',
+            border: '1px solid var(--line)',
+            borderRadius: 12,
+            padding: 22,
+            boxShadow: '0 50px 100px -30px black, 0 1px 0 oklch(0.40 0.015 60) inset',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ width: 8, height: 8, borderRadius: 99, background: 'oklch(0.45 0.04 30)' }}></span>
+                <span style={{ width: 8, height: 8, borderRadius: 99, background: 'oklch(0.45 0.04 80)' }}></span>
+                <span style={{ width: 8, height: 8, borderRadius: 99, background: 'oklch(0.45 0.04 145)' }}></span>
+                <span className="mono" style={{ fontSize: 11, color: 'var(--text-dim)', marginLeft: 14 }}>app.locaboost-immo.fr/agence/dossiers</span>
+              </div>
+              <span className="mono" style={{ fontSize: 11, color: 'var(--text-dim)' }}>Bien #4521 · 27 dossiers</span>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 4px 14px' }}>
+              <div>
+                <div className="serif" style={{ fontSize: 18, fontWeight: 400 }}>3 Rue Lafayette · 65 m²</div>
+                <div style={{ fontSize: 12, color: 'var(--text-dim)', marginTop: 2 }}>1 380 € / mois · publié il y a 4 jours</div>
+              </div>
+              <div style={{
+                fontSize: 11, padding: '5px 10px', borderRadius: 99,
+                background: 'oklch(0.30 0.04 65 / 0.4)', color: 'var(--gold)',
+                border: '1px solid oklch(0.50 0.08 65 / 0.4)'
+              }}>27 / 27 analysés</div>
+            </div>
+
+            <div style={{ borderTop: '1px solid var(--line-soft)' }}>
+              {dossiers.map((d, i) => (
+                <DossierRow key={i} d={d} active={i === active} />
+              ))}
+            </div>
+
+            <div style={{
+              marginTop: 16, padding: '14px 16px', borderRadius: 6,
+              background: 'oklch(0.16 0.012 65 / 0.6)',
+              border: '1px solid oklch(0.30 0.04 65 / 0.4)',
+              display: 'flex', alignItems: 'center', gap: 14
+            }}>
+              <div style={{
+                width: 32, height: 32, borderRadius: 99,
+                background: 'linear-gradient(135deg, var(--gold), var(--gold-deep))',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                color: 'oklch(0.18 0.02 60)', fontWeight: 600, fontSize: 13,
+                flexShrink: 0
+              }}>IA</div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 13, fontWeight: 500 }}>Recommandation : <span style={{ color: 'var(--green)' }}>Marie L.</span> et Thomas D.</div>
+                <div style={{ fontSize: 12, color: 'var(--text-mute)', marginTop: 2 }}>Profils CDI, ratio 3.4× et 3.1×, garants vérifiés. Les 25 autres dossiers présentent un risque supérieur.</div>
+              </div>
+            </div>
+          </div>
+
+          <FloatingBadge style={{ top: -20, left: -28 }} />
+          <FloatingTime  style={{ bottom: -20, right: -24 }} />
+        </div>
+      );
+    }
+
+    /* ── Hero ─────────────────────────────────────────────────────────── */
+    function Hero() {
+      return (
+        <section style={{ position: 'relative', paddingTop: 160, paddingBottom: 80, overflow: 'hidden' }} className="grain">
+          <div style={{
+            position: 'absolute', inset: 0, zIndex: 0,
+            background: `
+              radial-gradient(ellipse 1200px 600px at 70% 0%, oklch(0.30 0.06 65 / 0.35) 0%, transparent 60%),
+              radial-gradient(ellipse 800px 500px at 10% 20%, oklch(0.22 0.03 70 / 0.4) 0%, transparent 55%),
+              linear-gradient(180deg, oklch(0.13 0.008 60) 0%, oklch(0.15 0.008 60) 100%)
+            `
+          }}></div>
+          <div style={{
+            position: 'absolute', inset: 0, zIndex: 0,
+            backgroundImage: 'url("input/villa.jpg")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            opacity: 0.18,
+            mixBlendMode: 'luminosity'
+          }}></div>
+          <div style={{
+            position: 'absolute', inset: 0, zIndex: 0, opacity: 0.4,
+            backgroundImage: 'linear-gradient(oklch(0.30 0.012 60 / 0.18) 1px, transparent 1px), linear-gradient(90deg, oklch(0.30 0.012 60 / 0.18) 1px, transparent 1px)',
+            backgroundSize: '64px 64px',
+            maskImage: 'radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%)'
+          }}></div>
+
+
+          <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+            <div className="hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: 64, alignItems: 'center' }}>
+
+              <div className="reveal in">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 28 }}>
+                  <span style={{ width: 6, height: 6, borderRadius: 99, background: 'var(--gold)', animation: 'pulseRing 2s infinite' }}></span>
+                  <span className="eyebrow">Plateforme dédiée aux agences</span>
+                </div>
+
+                <h1 className="serif" style={{
+                  fontSize: 'clamp(48px, 6vw, 76px)', lineHeight: 1.02, fontWeight: 300, margin: 0,
+                  letterSpacing: '-0.02em'
+                }}>
+                  Vérifiez un dossier<br/>
+                  de location en{' '}
+                  <span className="serif gold-text" style={{ fontStyle: 'italic', fontWeight: 400 }}>90&nbsp;secondes,</span><br/>
+                  pas en 30 minutes.
+                </h1>
+
+                <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--text-mute)', maxWidth: 540, marginTop: 28 }}>
+                  LocaBoost <span style={{ color: 'var(--text)' }}>Pro</span> analyse, score et classe automatiquement
+                  les 15 à 40 dossiers que reçoit chaque bien. Vos négociateurs ne lisent plus que les 3 meilleurs.
+                </p>
+
+                <div style={{ display: 'flex', gap: 14, marginTop: 40, flexWrap: 'wrap' }}>
+                  <a href="#demo" className="btn-primary">
+                    Réserver une démo de 20 min
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </a>
+                  <a href="#fonctionnement" className="btn-ghost">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.25" stroke="currentColor" strokeWidth="1"/><path d="M4.5 4 L8 6 L4.5 8 Z" fill="currentColor"/></svg>
+                    Voir le produit (2 min)
+                  </a>
+                </div>
+
+                <div style={{ marginTop: 56, display: 'flex', alignItems: 'center', gap: 28, flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'var(--text-mute)' }}>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5 L13.5 4 V8 C13.5 11.5 11 13.5 8 14.5 C5 13.5 2.5 11.5 2.5 8 V4 Z" stroke="var(--gold)" strokeWidth="1"/><path d="M5.5 8 L7.2 9.5 L10.5 6.2" stroke="var(--gold)" strokeWidth="1" strokeLinecap="round"/></svg>
+                    Hébergé en France · RGPD
+                  </div>
+                  <div style={{ width: 1, height: 14, background: 'var(--line)' }}></div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'var(--text-mute)' }}>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="var(--gold)" strokeWidth="1"/><path d="M8 4.5 V8 L10 9.5" stroke="var(--gold)" strokeWidth="1" strokeLinecap="round"/></svg>
+                    Suppression auto à 48h
+                  </div>
+                  <div style={{ width: 1, height: 14, background: 'var(--line)' }}></div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'var(--text-mute)' }}>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8 L7 11.5 L13.5 4.5" stroke="var(--gold)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    Conforme loi ALUR
+                  </div>
+                </div>
+              </div>
+
+              <HeroVisual />
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ── Dashboard (social proof) ─────────────────────────────────────── */
+    function Dashboard() {
+      return (
+        <section style={{ padding: '60px 0 100px', position: 'relative' }}>
+          <div className="container" style={{ display: 'flex', justifyContent: 'center', gap: 56, flexWrap: 'wrap', alignItems: 'center' }}>
+            <span className="mono" style={{ fontSize: 11, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.18em' }}>Utilisé par</span>
+            {['Marchand & Associés', 'Cabinet Roussel', 'Latitude Immo', 'Studio Lafayette', 'Maison Vergé', 'Atelier 9ᵉ'].map(name => (
+              <span key={name} className="serif" style={{ fontSize: 20, color: 'var(--text-dim)', fontWeight: 400, letterSpacing: '0.02em', opacity: 0.7 }}>{name}</span>
+            ))}
+          </div>
+          <div style={{ marginTop: 80 }} className="hairline"></div>
+        </section>
+      );
+    }
+
+    /* ── Problem ──────────────────────────────────────────────────────── */
+    function Problem() {
+      const items = [
+        { num: '15–40', label: 'dossiers reçus par bien',    sub: 'À chaque mise en location' },
+        { num: '25 min', label: 'pour vérifier un dossier',  sub: 'Lecture, calculs, recoupements' },
+        { num: '1 sur 6', label: 'contient une fraude',      sub: 'Bulletins falsifiés, faux avis d\'imposition' },
+        { num: '−68 %', label: 'd\'impayés évités',          sub: 'En détectant les profils à risque' },
+      ];
+      return (
+        <section style={{ padding: '120px 0', position: 'relative', background: 'var(--bg-1)' }}>
+          <div className="container">
+            <div style={{ maxWidth: 720, marginBottom: 80 }} className="reveal">
+              <span className="eyebrow">Le constat</span>
+              <h2 className="serif" style={{ fontSize: 'clamp(36px, 4vw, 54px)', fontWeight: 300, lineHeight: 1.1, margin: '20px 0 20px', letterSpacing: '-0.02em' }}>
+                Vos négociateurs passent <span className="serif gold-text" style={{ fontStyle: 'italic' }}>trois&nbsp;heures par jour</span> à lire des fiches de paie.
+              </h2>
+              <p style={{ fontSize: 17, color: 'var(--text-mute)', lineHeight: 1.6, maxWidth: 600 }}>
+                Vérifier l'authenticité d'un avis d'imposition, recalculer un ratio revenus/loyer,
+                confirmer un CDI, comparer 30 candidatures à la main : ce travail n'a aucune valeur ajoutée
+                pour le client — et il est désormais automatisable à 99,2&nbsp;% de précision.
+              </p>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 0, border: '1px solid var(--line-soft)', borderRadius: 8 }} className="reveal">
+              {items.map((it, i) => (
+                <div key={i} style={{
+                  padding: '36px 32px',
+                  borderRight: i < items.length - 1 ? '1px solid var(--line-soft)' : 'none',
+                  background: 'linear-gradient(180deg, oklch(0.18 0.010 60), oklch(0.16 0.010 60))'
+                }}>
+                  <div className="serif gold-text" style={{ fontSize: 'clamp(38px, 3.4vw, 52px)', fontWeight: 300, lineHeight: 1, letterSpacing: '-0.03em', whiteSpace: 'nowrap' }}>{it.num}</div>
+                  <div style={{ fontSize: 14, fontWeight: 500, marginTop: 18, color: 'var(--text)' }}>{it.label}</div>
+                  <div style={{ fontSize: 13, color: 'var(--text-dim)', marginTop: 6 }}>{it.sub}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ── HowItWorks sub-visuals ───────────────────────────────────────── */
+    function UploadStep() {
+      const docs = [
+        { name: 'Bulletin_salaire_oct.pdf', size: '342 Ko', state: 'done' },
+        { name: 'Bulletin_salaire_sep.pdf', size: '338 Ko', state: 'done' },
+        { name: 'Contrat_CDI.pdf',          size: '1.2 Mo', state: 'done' },
+        { name: 'Avis_imposition_2024.pdf', size: '180 Ko', state: 'uploading' },
+        { name: 'Piece_identite.jpg',       size: '—',      state: 'pending' },
+      ];
+      return (
+        <div>
+          <div style={{ border: '1.5px dashed oklch(0.40 0.04 65 / 0.6)', borderRadius: 6, padding: '36px 20px', textAlign: 'center', marginBottom: 22, background: 'oklch(0.18 0.014 60)' }}>
+            <div style={{ width: 44, height: 44, margin: '0 auto 14px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'oklch(0.24 0.020 65)', borderRadius: 99, color: 'var(--gold)' }}>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 14 V4 M5 8 L10 3 L15 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M3 14 V16 H17 V14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+            </div>
+            <div className="serif" style={{ fontSize: 17 }}>Glissez vos documents ici</div>
+            <div style={{ fontSize: 12, color: 'var(--text-dim)', marginTop: 4 }}>PDF, JPG, PNG · max 10 Mo</div>
+          </div>
+          {docs.map((d, i) => (
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '11px 14px', borderRadius: 4, marginBottom: 6, background: d.state === 'pending' ? 'transparent' : 'oklch(0.18 0.012 60)', border: '1px solid var(--line-soft)', opacity: d.state === 'pending' ? 0.4 : 1 }}>
+              <div style={{ width: 26, height: 26, borderRadius: 3, background: 'oklch(0.24 0.014 60)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <svg width="11" height="13" viewBox="0 0 11 13" fill="none"><path d="M1 1 H7 L10 4 V12 H1 Z" stroke="var(--gold)" strokeWidth="1"/><path d="M7 1 V4 H10" stroke="var(--gold)" strokeWidth="1"/></svg>
+              </div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 12.5 }}>{d.name}</div>
+                <div className="mono" style={{ fontSize: 10, color: 'var(--text-dim)', marginTop: 2 }}>{d.size}</div>
+              </div>
+              {d.state === 'done' && <span style={{ color: 'var(--green)' }}><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7 L6 10 L11 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>}
+              {d.state === 'uploading' && <div style={{ width: 60, height: 3, background: 'oklch(0.24 0.014 60)', borderRadius: 99, overflow: 'hidden' }}><div style={{ width: '60%', height: '100%', background: 'linear-gradient(90deg, var(--gold), var(--gold-deep))', animation: 'shimmer 2s infinite linear', backgroundSize: '200% 100%' }}></div></div>}
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    function AnalyzeStep() {
+      const lines = [
+        { ok: true,   label: 'Bulletins de paie · 3 mois', detail: 'Salaire net moyen détecté : 3 240 €' },
+        { ok: true,   label: 'Contrat de travail',          detail: 'CDI · ancienneté 2 ans 4 mois' },
+        { ok: true,   label: 'Avis d\'imposition 2024',     detail: 'Revenu fiscal 41 880 € — cohérent ✓' },
+        { ok: 'warn', label: 'Pièce d\'identité',           detail: 'Lisibilité partielle, vérification manuelle suggérée' },
+        { ok: true,   label: 'Garant — bulletins de paie',  detail: 'CDI · 4 100 € net · ratio garant 3.0×' },
+      ];
+      return (
+        <div>
+          <div style={{ marginBottom: 22 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+              <span style={{ width: 8, height: 8, borderRadius: 99, background: 'var(--gold)', animation: 'pulseRing 1.6s infinite' }}></span>
+              <span className="mono" style={{ fontSize: 11, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.12em' }}>Analyse en cours</span>
+            </div>
+            <div className="serif" style={{ fontSize: 24, fontWeight: 400, marginTop: 6 }}>5 documents · 12 contrôles</div>
+          </div>
+          {lines.map((l, i) => (
+            <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 14, padding: '12px 0', borderTop: i === 0 ? '1px solid var(--line-soft)' : 'none', borderBottom: '1px solid var(--line-soft)' }}>
+              <div style={{ width: 22, height: 22, borderRadius: 99, marginTop: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', background: l.ok === true ? 'oklch(0.30 0.10 145 / 0.25)' : 'oklch(0.30 0.10 75 / 0.25)', color: l.ok === true ? 'var(--green)' : 'var(--amber)' }}>
+                {l.ok === true && <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5 L4.5 8 L9 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>}
+                {l.ok === 'warn' && <span style={{ fontSize: 11, lineHeight: 1, fontWeight: 600 }}>!</span>}
+              </div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 13.5, fontWeight: 500 }}>{l.label}</div>
+                <div style={{ fontSize: 12, color: 'var(--text-dim)', marginTop: 2 }}>{l.detail}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    function ScoreGauge({ score }) {
+      const r = 32, c = 2 * Math.PI * r;
+      return (
+        <div style={{ position: 'relative', width: 88, height: 88 }}>
+          <svg width="88" height="88" viewBox="0 0 88 88" style={{ transform: 'rotate(-90deg)' }}>
+            <circle cx="44" cy="44" r={r} stroke="oklch(0.24 0.014 60)" strokeWidth="4" fill="none"/>
+            <circle cx="44" cy="44" r={r} stroke="url(#gg)" strokeWidth="4" fill="none"
+              strokeDasharray={c} strokeDashoffset={c * (1 - score / 100)} strokeLinecap="round"
+              style={{ transition: 'stroke-dashoffset 1.2s ease' }}/>
+            <defs>
+              <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+                <stop stopColor="oklch(0.92 0.10 80)"/>
+                <stop offset="1" stopColor="oklch(0.65 0.13 60)"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+            <span className="serif gold-text" style={{ fontSize: 26, fontWeight: 400, lineHeight: 1 }}>{score}</span>
+            <span className="mono" style={{ fontSize: 9, color: 'var(--text-dim)', marginTop: 2 }}>/ 100</span>
+          </div>
+        </div>
+      );
+    }
+
+    function ScoreStep() {
+      return (
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
+            <div>
+              <div style={{ fontSize: 13, color: 'var(--text-mute)' }}>Marie Lambert · 32 ans</div>
+              <div className="serif" style={{ fontSize: 22, marginTop: 4 }}>Dossier complet</div>
+            </div>
+            <ScoreGauge score={92} />
+          </div>
+          {[
+            { label: 'Revenus',          score: 38, max: 40, detail: 'Ratio 3.4× le loyer' },
+            { label: 'Type de contrat',  score: 35, max: 35, detail: 'CDI, hors période d\'essai' },
+            { label: 'Garant',           score: 19, max: 25, detail: 'Présent, ratio 3.0×' },
+          ].map((c, i) => (
+            <div key={i} style={{ marginBottom: 18 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
+                <span style={{ fontSize: 13, fontWeight: 500 }}>{c.label}</span>
+                <span className="mono" style={{ fontSize: 12, color: 'var(--gold)' }}>{c.score} / {c.max}</span>
+              </div>
+              <div style={{ height: 4, background: 'oklch(0.22 0.012 60)', borderRadius: 99, overflow: 'hidden' }}>
+                <div style={{ width: `${(c.score / c.max) * 100}%`, height: '100%', background: 'linear-gradient(90deg, var(--gold-deep), var(--gold))', transition: 'width 1s ease' }}></div>
+              </div>
+              <div style={{ fontSize: 11.5, color: 'var(--text-dim)', marginTop: 5 }}>{c.detail}</div>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    function DecideStep() {
+      const rows = [
+        { name: 'Marie L.',  score: 92, contract: 'CDI',    ratio: '3.4×', garant: 'Oui', color: 'var(--green)' },
+        { name: 'Thomas D.', score: 78, contract: 'CDI',    ratio: '3.1×', garant: 'Oui', color: 'var(--gold)'  },
+        { name: 'Camille R.', score: 71, contract: 'CDI',   ratio: '2.9×', garant: 'Non', color: 'var(--gold)'  },
+        { name: 'Sophie B.', score: 64, contract: 'CDD',    ratio: '2.8×', garant: 'Oui', color: 'var(--amber)' },
+        { name: 'Pierre M.', score: 52, contract: 'Indép.', ratio: '2.5×', garant: 'Non', color: 'var(--amber)' },
+        { name: 'Karim H.',  score: 41, contract: 'CDD',    ratio: '2.2×', garant: 'Non', color: 'var(--red)'   },
+      ];
+      return (
+        <div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 18, gap: 8 }}>
+            {['Tous (27)', 'Score ≥ 70', 'CDI', 'Avec garant'].map((f, i) => (
+              <span key={i} style={{ fontSize: 11, padding: '5px 10px', borderRadius: 99, border: '1px solid var(--line)', background: i === 1 ? 'oklch(0.30 0.06 65 / 0.2)' : 'transparent', color: i === 1 ? 'var(--gold)' : 'var(--text-mute)' }}>{f}</span>
+            ))}
+          </div>
+          <div style={{ borderTop: '1px solid var(--line-soft)' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 0.7fr 0.7fr 0.7fr 0.6fr', padding: '10px 4px', fontSize: 10, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.1em', borderBottom: '1px solid var(--line-soft)' }} className="mono">
+              <span>Candidat</span><span>Score</span><span>Contrat</span><span>Ratio</span><span>Garant</span>
+            </div>
+            {rows.map((r, i) => (
+              <div key={i} style={{ display: 'grid', gridTemplateColumns: '1.4fr 0.7fr 0.7fr 0.7fr 0.6fr', alignItems: 'center', padding: '11px 4px', fontSize: 13, borderBottom: '1px solid var(--line-soft)', background: i < 2 ? 'oklch(0.20 0.014 60 / 0.4)' : 'transparent' }}>
+                <span style={{ fontWeight: 500 }}>{r.name}</span>
+                <span className="serif" style={{ color: r.color, fontSize: 17 }}>{r.score}</span>
+                <span style={{ color: 'var(--text-mute)' }}>{r.contract}</span>
+                <span className="mono" style={{ color: 'var(--text-mute)', fontSize: 12 }}>{r.ratio}</span>
+                <span style={{ color: r.garant === 'Oui' ? 'var(--green)' : 'var(--text-dim)', fontSize: 12 }}>{r.garant}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function StepVisual({ step }) {
+      return (
+        <div style={{ position: 'sticky', top: 120, background: 'linear-gradient(180deg, oklch(0.19 0.012 60), oklch(0.16 0.010 60))', border: '1px solid var(--line)', borderRadius: 10, padding: 28, minHeight: 480, boxShadow: '0 40px 80px -30px black' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 22 }}>
+            <span className="mono" style={{ fontSize: 11, color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Étape {step + 1} / 4</span>
+            <span className="mono" style={{ fontSize: 11, color: 'var(--text-dim)' }}>{['Upload', 'Analyse', 'Score', 'Décision'][step]}</span>
+          </div>
+          {step === 0 && <UploadStep />}
+          {step === 1 && <AnalyzeStep />}
+          {step === 2 && <ScoreStep />}
+          {step === 3 && <DecideStep />}
+        </div>
+      );
+    }
+
+    function HowItWorks() {
+      const [step, setStep] = useState(0);
+      const steps = [
+        { num: '01', title: 'Le candidat dépose son dossier',       body: 'Lien d\'invitation envoyé depuis votre tableau de bord. Le candidat dépose ses justificatifs en glisser-déposer — bulletins, contrat, avis d\'imposition, garant. Aucun compte à créer.', tag: 'Côté locataire' },
+        { num: '02', title: 'L\'IA identifie et vérifie chaque pièce', body: 'Détection automatique du type de document, lecture OCR, contrôle d\'authenticité (signatures, métadonnées, cohérence des montants). Les pièces falsifiées sont signalées en rouge.', tag: 'Traitement IA · 30 sec' },
+        { num: '03', title: 'Score sur 100 + recommandation',        body: 'Calcul du ratio revenus/loyer, du type de contrat et de la couverture garant. Un score global apparaît dans votre tableau, avec une analyse en 3 lignes : ce que ça veut dire, les zones grises, le verdict.', tag: 'Score · IA-générée' },
+        { num: '04', title: 'Vous comparez et tranchez',             body: 'Vue tableau triable, filtres par score, type de contrat, présence de garant. Un clic pour exporter le rapport PDF complet à transmettre au propriétaire.', tag: 'Décision · 2 min' },
+      ];
+
+      useEffect(() => {
+        const id = setInterval(() => setStep(s => (s + 1) % steps.length), 4000);
+        return () => clearInterval(id);
+      }, []);
+
+      return (
+        <section id="fonctionnement" style={{ padding: '140px 0', position: 'relative' }}>
+          <div className="container">
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80, alignItems: 'start' }}>
+              <div className="reveal" style={{ position: 'sticky', top: 120 }}>
+                <span className="eyebrow">Le fonctionnement</span>
+                <h2 className="serif" style={{ fontSize: 'clamp(36px, 4vw, 54px)', fontWeight: 300, lineHeight: 1.1, margin: '20px 0 28px', letterSpacing: '-0.02em' }}>
+                  Quatre étapes,<br/>
+                  <span className="serif gold-text" style={{ fontStyle: 'italic' }}>quatre-vingt-dix secondes.</span>
+                </h2>
+                <p style={{ fontSize: 16, color: 'var(--text-mute)', maxWidth: 460, lineHeight: 1.6 }}>
+                  De la réception d'un dossier à la décision finale, sans intervention manuelle. Vos négociateurs voient uniquement les profils qui méritent un appel.
+                </p>
+                <div style={{ marginTop: 48 }}>
+                  {steps.map((s, i) => (
+                    <button key={i} onClick={() => setStep(i)} style={{ display: 'block', width: '100%', textAlign: 'left', padding: '20px 0', borderTop: '1px solid var(--line-soft)', borderBottom: i === steps.length - 1 ? '1px solid var(--line-soft)' : 'none', marginTop: i === 0 ? 0 : -1, cursor: 'pointer' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+                        <span className="mono" style={{ fontSize: 12, color: i === step ? 'var(--gold)' : 'var(--text-dim)', transition: 'color .3s' }}>{s.num}</span>
+                        <span style={{ fontSize: 17, fontWeight: i === step ? 500 : 400, color: i === step ? 'var(--text)' : 'var(--text-mute)', transition: 'color .3s' }}>{s.title}</span>
+                        <span style={{ flex: 1, height: 1, background: i === step ? 'linear-gradient(90deg, var(--gold), transparent)' : 'transparent', transition: 'background .3s' }}></span>
+                      </div>
+                      {i === step && (
+                        <div style={{ paddingLeft: 42, paddingTop: 12, fontSize: 14, color: 'var(--text-mute)', lineHeight: 1.6 }}>{s.body}</div>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="reveal"><StepVisual step={step} /></div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ── Features ─────────────────────────────────────────────────────── */
+    function FeatureIcon({ kind }) {
+      const stroke = "var(--gold)";
+      return (
+        <div style={{ width: 48, height: 48, borderRadius: 6, background: 'oklch(0.22 0.020 65 / 0.5)', border: '1px solid oklch(0.40 0.06 65 / 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            {kind === 'fraud'     && <><path d="M11 2 L18 5 V11 C18 15 14.5 17.5 11 19 C7.5 17.5 4 15 4 11 V5 Z" stroke={stroke} strokeWidth="1.2"/><path d="M8 11 L10 13 L14 9" stroke={stroke} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/></>}
+            {kind === 'dashboard' && <><rect x="3" y="3" width="7" height="7" stroke={stroke} strokeWidth="1.2"/><rect x="12" y="3" width="7" height="4" stroke={stroke} strokeWidth="1.2"/><rect x="12" y="9" width="7" height="10" stroke={stroke} strokeWidth="1.2"/><rect x="3" y="12" width="7" height="7" stroke={stroke} strokeWidth="1.2"/></>}
+            {kind === 'pdf'       && <><path d="M5 2 H13 L17 6 V20 H5 Z" stroke={stroke} strokeWidth="1.2"/><path d="M13 2 V6 H17" stroke={stroke} strokeWidth="1.2"/><path d="M8 11 H14 M8 14 H14 M8 17 H11" stroke={stroke} strokeWidth="1.2" strokeLinecap="round"/></>}
+            {kind === 'link'      && <><path d="M9 13 L13 9 M7.5 11 L5 13.5 C3.5 15 3.5 17 5 18.5 C6.5 20 8.5 20 10 18.5 L12 16.5" stroke={stroke} strokeWidth="1.2" strokeLinecap="round"/><path d="M14.5 11 L17 8.5 C18.5 7 18.5 5 17 3.5 C15.5 2 13.5 2 12 3.5 L10 5.5" stroke={stroke} strokeWidth="1.2" strokeLinecap="round"/></>}
+            {kind === 'team'      && <><circle cx="8" cy="8" r="3" stroke={stroke} strokeWidth="1.2"/><circle cx="15" cy="9" r="2.5" stroke={stroke} strokeWidth="1.2"/><path d="M2.5 17 C2.5 14 4.5 12.5 8 12.5 C11.5 12.5 13.5 14 13.5 17" stroke={stroke} strokeWidth="1.2" strokeLinecap="round"/><path d="M14 13 C17 13 19 14.5 19 17" stroke={stroke} strokeWidth="1.2" strokeLinecap="round"/></>}
+            {kind === 'api'       && <><rect x="2.5" y="6" width="6" height="10" rx="1" stroke={stroke} strokeWidth="1.2"/><rect x="13.5" y="6" width="6" height="10" rx="1" stroke={stroke} strokeWidth="1.2"/><path d="M8.5 11 L13.5 11 M9.5 9.5 L8 11 L9.5 12.5 M12.5 9.5 L14 11 L12.5 12.5" stroke={stroke} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/></>}
+          </svg>
+        </div>
+      );
+    }
+
+    function Features() {
+      const features = [
+        { title: 'Détection de fraude documentaire', body: 'Vérification des métadonnées PDF, cohérence des montants entre bulletins, croisement avec l\'avis d\'imposition. Les bulletins falsifiés au tampon ou retouchés numériquement sont signalés.', visual: 'fraud' },
+        { title: 'Tableau de bord multi-biens',       body: 'Tous vos biens, tous vos dossiers, dans une seule vue triable. Filtres par score, type de contrat, présence de garant. Exports CSV pour vos reportings internes.', visual: 'dashboard' },
+        { title: 'Rapport PDF clé-en-main',           body: 'Un PDF en marque blanche aux couleurs de votre agence, prêt à être transmis au propriétaire bailleur. Recommandation, score, justificatifs annexés.', visual: 'pdf' },
+        { title: 'Lien candidat sans inscription',    body: 'Vos candidats reçoivent un lien sécurisé. Ils déposent leurs pièces, signent leur consentement RGPD, et c\'est tout. Aucune friction, taux de complétion 91 %.', visual: 'link' },
+        { title: 'Comptes négociateurs illimités',    body: 'Ajoutez tous vos collaborateurs sans surcoût. Permissions par agence ou par portefeuille. Audit log complet des consultations de dossiers.', visual: 'team' },
+        { title: 'API & intégrations',                body: 'Connectez LocaBoost à votre logiciel de transaction (Hektor, Apimo, Netty). Import automatique des biens, push des résultats vers votre CRM.', visual: 'api' },
+      ];
+      return (
+        <section id="fonctionnalites" style={{ padding: '140px 0', background: 'var(--bg-1)' }}>
+          <div className="container">
+            <div style={{ maxWidth: 720, marginBottom: 72 }} className="reveal">
+              <span className="eyebrow">Les fonctionnalités</span>
+              <h2 className="serif" style={{ fontSize: 'clamp(36px, 4vw, 54px)', fontWeight: 300, lineHeight: 1.1, margin: '20px 0 20px', letterSpacing: '-0.02em' }}>
+                Tout ce qu'il faut pour <span className="serif gold-text" style={{ fontStyle: 'italic' }}>industrialiser</span> votre service location.
+              </h2>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1, background: 'var(--line-soft)', border: '1px solid var(--line-soft)', borderRadius: 10, overflow: 'hidden' }} className="reveal">
+              {features.map((f, i) => (
+                <div key={i} style={{ background: 'oklch(0.17 0.010 60)', padding: '40px 32px 36px', minHeight: 280, display: 'flex', flexDirection: 'column' }}>
+                  <FeatureIcon kind={f.visual} />
+                  <div className="serif" style={{ fontSize: 22, marginTop: 22, fontWeight: 400, letterSpacing: '-0.01em' }}>{f.title}</div>
+                  <div style={{ fontSize: 14, color: 'var(--text-mute)', marginTop: 12, lineHeight: 1.6 }}>{f.body}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ── Scoring ──────────────────────────────────────────────────────── */
+    function BigGauge({ segments, hover }) {
+      const total = 100;
+      const r = 130;
+      const c = 2 * Math.PI * r;
+      let cumulative = 0;
+      return (
+        <div style={{ position: 'relative', width: 380, height: 380 }}>
+          <div style={{ position: 'absolute', inset: 20, borderRadius: 99, background: 'radial-gradient(circle, oklch(0.55 0.10 65 / 0.15), transparent 70%)', filter: 'blur(30px)' }}></div>
+          <svg width="380" height="380" viewBox="0 0 380 380" style={{ transform: 'rotate(-90deg)', position: 'relative' }}>
+            <circle cx="190" cy="190" r={r} stroke="oklch(0.22 0.012 60)" strokeWidth="22" fill="none"/>
+            {segments.map((s, i) => {
+              const len = (s.value / total) * c;
+              const offset = -cumulative;
+              cumulative += len + 6;
+              return (
+                <circle key={s.id} cx="190" cy="190" r={r}
+                  stroke={s.color} strokeWidth={hover === s.id ? 28 : 22} fill="none"
+                  strokeDasharray={`${len} ${c - len}`}
+                  strokeDashoffset={offset}
+                  style={{ transition: 'stroke-width .25s ease' }}
+                />
+              );
+            })}
+          </svg>
+          <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+            <span className="mono" style={{ fontSize: 11, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.18em' }}>Score global</span>
+            <span className="serif gold-text" style={{ fontSize: 96, fontWeight: 300, lineHeight: 1, marginTop: 8, letterSpacing: '-0.04em' }}>100</span>
+            <span className="mono" style={{ fontSize: 11, color: 'var(--text-dim)', marginTop: 6 }}>maximum</span>
+          </div>
+        </div>
+      );
+    }
+
+    function Scoring() {
+      const [hover, setHover] = useState(null);
+      const segments = [
+        { id: 'r', label: 'Revenus',         value: 40, color: 'oklch(0.78 0.13 145)', detail: 'Ratio revenus nets / loyer charges comprises. ≥ 3× idéal, ≥ 2.7× acceptable.' },
+        { id: 'c', label: 'Type de contrat', value: 35, color: 'oklch(0.82 0.115 78)', detail: 'CDI hors période d\'essai = score plein. CDD, intérim, indépendant pondérés selon ancienneté.' },
+        { id: 'g', label: 'Garant',          value: 25, color: 'oklch(0.72 0.10 35)',  detail: 'Garant solvable avec ratio ≥ 3× le loyer. Visa garantie locative reconnu.' },
+      ];
+      return (
+        <section id="scoring" style={{ padding: '140px 0', background: 'var(--bg-1)', position: 'relative' }}>
+          <div className="container">
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80, alignItems: 'center' }}>
+              <div className="reveal">
+                <span className="eyebrow">Le scoring IA</span>
+                <h2 className="serif" style={{ fontSize: 'clamp(36px, 4vw, 54px)', fontWeight: 300, lineHeight: 1.1, margin: '20px 0 24px', letterSpacing: '-0.02em' }}>
+                  Cent points,<br/>
+                  <span className="serif gold-text" style={{ fontStyle: 'italic' }}>trois critères,</span><br/>
+                  une logique transparente.
+                </h2>
+                <p style={{ fontSize: 16, color: 'var(--text-mute)', maxWidth: 460, lineHeight: 1.6, marginBottom: 36 }}>
+                  Pas de boîte noire. Le score que voit votre négociateur est entièrement traçable :
+                  chaque point retenu ou perdu est justifié dans le rapport, ligne par ligne.
+                </p>
+                <div>
+                  {segments.map(s => (
+                    <button key={s.id}
+                      onMouseEnter={() => setHover(s.id)}
+                      onMouseLeave={() => setHover(null)}
+                      style={{ display: 'block', width: '100%', textAlign: 'left', padding: '20px 0', borderTop: '1px solid var(--line-soft)', cursor: 'default' }}>
+                      <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
+                        <span style={{ width: 8, height: 8, borderRadius: 99, background: s.color, transform: hover === s.id ? 'scale(1.5)' : 'scale(1)', transition: 'transform .2s', flexShrink: 0 }}></span>
+                        <span style={{ fontSize: 17, fontWeight: 500, flex: 1 }}>{s.label}</span>
+                        <span className="serif gold-text" style={{ fontSize: 28, fontWeight: 400 }}>{s.value}</span>
+                        <span className="mono" style={{ fontSize: 11, color: 'var(--text-dim)', marginLeft: -6 }}>pts</span>
+                      </div>
+                      <div style={{ fontSize: 13, color: 'var(--text-mute)', marginTop: 8, paddingLeft: 24, lineHeight: 1.55 }}>{s.detail}</div>
+                    </button>
+                  ))}
+                  <div style={{ borderTop: '1px solid var(--line-soft)' }}></div>
+                </div>
+              </div>
+              <div className="reveal" style={{ display: 'flex', justifyContent: 'center' }}>
+                <BigGauge segments={segments} hover={hover} />
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ── Calculator ───────────────────────────────────────────────────── */
+    function Slider({ label, value, setValue, min, max, suffix }) {
+      const pct = ((value - min) / (max - min)) * 100;
+      return (
+        <div style={{ marginTop: 32 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
+            <span style={{ fontSize: 14, color: 'var(--text-mute)' }}>{label}</span>
+            <span className="serif gold-text" style={{ fontSize: 24, fontWeight: 400 }}>{value}{suffix}</span>
+          </div>
+          <div style={{ position: 'relative', height: 24 }}>
+            <div style={{ position: 'absolute', top: 11, left: 0, right: 0, height: 2, background: 'oklch(0.24 0.014 60)', borderRadius: 99 }}></div>
+            <div style={{ position: 'absolute', top: 11, left: 0, width: `${pct}%`, height: 2, background: 'linear-gradient(90deg, var(--gold-deep), var(--gold))', borderRadius: 99 }}></div>
+            <input type="range" min={min} max={max} value={value} onChange={e => setValue(+e.target.value)}
+              style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: 24, opacity: 0, cursor: 'pointer', margin: 0 }}/>
+            <div style={{ position: 'absolute', top: 4, left: `calc(${pct}% - 8px)`, width: 16, height: 16, borderRadius: 99, background: 'linear-gradient(180deg, oklch(0.95 0.05 80), oklch(0.72 0.13 65))', border: '2px solid oklch(0.18 0.012 60)', boxShadow: '0 4px 10px -2px oklch(0.55 0.12 65 / 0.5)', pointerEvents: 'none' }}></div>
+          </div>
+        </div>
+      );
+    }
+
+    function Calculator() {
+      const [biens, setBiens]     = useState(12);
+      const [dossiers, setDossiers] = useState(22);
+      const [tarif, setTarif]     = useState(35);
+
+      const dossiersMois  = biens * dossiers;
+      const heuresEcono   = (dossiersMois * 22 - dossiersMois * 1.5) / 60;
+      const coutEcono     = Math.round(heuresEcono * tarif);
+
+      return (
+        <section id="roi" style={{ padding: '140px 0', position: 'relative' }}>
+          <div className="container">
+            <div style={{ maxWidth: 720, marginBottom: 64 }} className="reveal">
+              <span className="eyebrow">Le retour sur investissement</span>
+              <h2 className="serif" style={{ fontSize: 'clamp(36px, 4vw, 54px)', fontWeight: 300, lineHeight: 1.1, margin: '20px 0 20px', letterSpacing: '-0.02em' }}>
+                Combien votre agence<br/>
+                <span className="serif gold-text" style={{ fontStyle: 'italic' }}>perd-elle chaque mois</span> en lecture manuelle ?
+              </h2>
+            </div>
+            <div className="reveal" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0, background: 'linear-gradient(180deg, oklch(0.19 0.012 60), oklch(0.16 0.010 60))', border: '1px solid var(--line)', borderRadius: 10, boxShadow: '0 40px 80px -30px black' }}>
+              <div style={{ padding: 48, borderRight: '1px solid var(--line-soft)' }}>
+                <span className="mono" style={{ fontSize: 11, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.16em' }}>Vos paramètres</span>
+                <Slider label="Biens mis en location / mois"        value={biens}    setValue={setBiens}    min={1}  max={50} suffix=" biens" />
+                <Slider label="Dossiers reçus par bien"             value={dossiers} setValue={setDossiers} min={5}  max={50} suffix=" dossiers" />
+                <Slider label="Coût horaire chargé / négociateur"   value={tarif}    setValue={setTarif}    min={20} max={80} suffix=" €/h" />
+              </div>
+              <div style={{ padding: 48 }}>
+                <span className="mono" style={{ fontSize: 11, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.16em' }}>Résultat mensuel</span>
+                <div style={{ marginTop: 36, marginBottom: 32 }}>
+                  <div style={{ fontSize: 13, color: 'var(--text-mute)' }}>Temps économisé</div>
+                  <div className="serif gold-text" style={{ fontSize: 64, fontWeight: 300, lineHeight: 1, letterSpacing: '-0.03em', marginTop: 8 }}>
+                    {Math.round(heuresEcono)}<span style={{ fontSize: 32 }}> h</span>
+                  </div>
+                  <div className="mono" style={{ fontSize: 12, color: 'var(--text-dim)', marginTop: 8 }}>soit ≈ {Math.round(heuresEcono / 7)} jours de travail récupérés</div>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+                  <div>
+                    <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>Économie mensuelle</div>
+                    <div className="serif" style={{ fontSize: 30, marginTop: 6 }}>{coutEcono.toLocaleString('fr-FR')} €</div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>ROI vs abonnement</div>
+                    <div className="serif" style={{ fontSize: 30, marginTop: 6, color: 'var(--green)' }}>×{Math.max(1, Math.round(coutEcono / 199))}</div>
+                  </div>
+                </div>
+                <div style={{ marginTop: 36, padding: '16px 18px', borderRadius: 6, background: 'oklch(0.22 0.020 65 / 0.5)', border: '1px solid oklch(0.40 0.06 65 / 0.4)', display: 'flex', alignItems: 'center', gap: 14 }}>
+                  <div style={{ fontSize: 13, color: 'var(--text-mute)', flex: 1 }}>
+                    Avec <span style={{ color: 'var(--text)', fontWeight: 500 }}>199 €/mois</span>, votre agence dégage{' '}
+                    <span style={{ color: 'var(--gold)', fontWeight: 500 }}>{(coutEcono - 199).toLocaleString('fr-FR')} €</span> de marge nette.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 64 }}>
+              <a href="#tarifs" className="btn-primary">Voir l'abonnement
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ── Testimonials ─────────────────────────────────────────────────── */
+    function Testimonials() {
+      const items = [
+        { quote: "On a réduit le temps de traitement d'un dossier de 25 minutes à moins de 3. Sur 30 biens par mois, c'est plus de 200 heures récupérées par mes négociateurs.", name: "Élodie Marchand", role: "Directrice, Agence Marchand Immobilier", city: "Lyon · 4 agences" },
+        { quote: "Le rapport PDF est devenu un argument commercial auprès des bailleurs. Ils voient que le candidat a été vérifié par une IA et ils signent plus vite.", name: "Jean-Philippe Rousseau", role: "Responsable gestion locative", city: "Bordeaux · 280 lots" },
+        { quote: "Trois fraudes documentaires détectées le premier mois. À l'œil nu, on les aurait laissées passer. L'abonnement s'est rentabilisé en deux semaines.", name: "Sarah Benhaim", role: "Gérante, BSI Locations", city: "Paris 11ᵉ" },
+      ];
+      const cols = [
+        [items[0], items[1], items[2]],
+        [items[1], items[2], items[0]],
+        [items[2], items[0], items[1]],
+      ];
+      const durations = [20, 25, 17];
+
+      return (
+        <section style={{ padding: '140px 0' }}>
+          <div className="container">
+            <div style={{ maxWidth: 720, marginBottom: 64 }} className="reveal">
+              <span className="eyebrow">Ce qu'en disent les agences</span>
+              <h2 className="serif" style={{ fontSize: 'clamp(36px, 4vw, 54px)', fontWeight: 300, lineHeight: 1.1, margin: '20px 0 0', letterSpacing: '-0.02em' }}>
+                Des résultats <span className="serif gold-text" style={{ fontStyle: 'italic' }}>mesurés,</span><br/>pas des promesses.
+              </h2>
+            </div>
+            <div style={{ display: 'flex', gap: 24, maxHeight: 580, overflow: 'hidden', maskImage: 'linear-gradient(to bottom, transparent, black 18%, black 82%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, black 18%, black 82%, transparent)' }} className="reveal">
+              {cols.map((col, ci) => (
+                <div key={ci} style={{ flex: 1, overflow: 'hidden' }}>
+                  <div style={{ animation: `scrollUp ${durations[ci]}s linear infinite`, display: 'flex', flexDirection: 'column', gap: 24 }}>
+                    {[...col, ...col].map((t, i) => (
+                      <div key={i} style={{ padding: 36, borderRadius: 8, background: 'linear-gradient(180deg, oklch(0.19 0.012 60), oklch(0.16 0.010 60))', border: '1px solid var(--line-soft)', display: 'flex', flexDirection: 'column' }}>
+                        <svg width="28" height="22" viewBox="0 0 28 22" fill="none" style={{ marginBottom: 22, opacity: 0.7 }}>
+                          <path d="M0 22 V14 C0 7 4 2 11 0 V4 C7 5.5 5 8.5 5 12 H10 V22 Z M16 22 V14 C16 7 20 2 27 0 V4 C23 5.5 21 8.5 21 12 H26 V22 Z" fill="var(--gold)"/>
+                        </svg>
+                        <p className="serif" style={{ fontSize: 18, fontWeight: 400, lineHeight: 1.45, color: 'var(--text)', flex: 1, letterSpacing: '-0.005em' }}>{t.quote}</p>
+                        <div style={{ marginTop: 28, paddingTop: 22, borderTop: '1px solid var(--line-soft)' }}>
+                          <div style={{ fontSize: 14, fontWeight: 500 }}>{t.name}</div>
+                          <div style={{ fontSize: 12.5, color: 'var(--text-mute)', marginTop: 3 }}>{t.role}</div>
+                          <div className="mono" style={{ fontSize: 11, color: 'var(--text-dim)', marginTop: 6, letterSpacing: '0.06em' }}>{t.city}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ── Shader utilitaire (Pricing) ─────────────────────────────────── */
+    const PRICING_SHADER = `#version 300 es
+precision highp float;
+out vec4 O;
+uniform vec2 resolution;
+uniform float time;
+#define FC gl_FragCoord.xy
+#define T time
+#define R resolution
+#define MN min(R.x,R.y)
+float rnd(vec2 p){p=fract(p*vec2(12.9898,78.233));p+=dot(p,p+34.56);return fract(p.x*p.y);}
+float noise(in vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);float a=rnd(i),b=rnd(i+vec2(1,0)),c=rnd(i+vec2(0,1)),d=rnd(i+1.);return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);}
+float fbm(vec2 p){float t=.0,a=1.;mat2 m=mat2(1.,-.5,.2,1.2);for(int i=0;i<5;i++){t+=a*noise(p);p*=2.*m;a*=.5;}return t;}
+float clouds(vec2 p){float d=1.,t=.0;for(float i=.0;i<3.;i++){float a=d*fbm(i*10.+p.x*.2+.2*(1.+i)*p.y+d+i*i+p);t=mix(t,d,a);d=a;p*=2./(i+1.);}return t;}
+void main(void){
+  vec2 uv=(FC-.5*R)/MN,st=uv*vec2(2,1);
+  vec3 col=vec3(0);
+  float bg=clouds(vec2(st.x+T*.5,-st.y));
+  uv*=1.-.3*(sin(T*.2)*.5+.5);
+  for(float i=1.;i<12.;i++){
+    uv+=.1*cos(i*vec2(.1+.01*i,.8)+i*i+T*.5+.1*uv.x);
+    vec2 p=uv;
+    float d=length(p);
+    col+=.00125/d*(cos(sin(i)*vec3(1,2,3))+1.);
+    float b=noise(i+p+bg*1.731);
+    col+=.002*b/length(max(p,vec2(b*p.x*.02,p.y)));
+    col=mix(col,vec3(bg*.25,bg*.137,bg*.05),d);
+  }
+  O=vec4(col,1);
+}`;
+
+    function usePricingShader(canvasRef, sectionRef) {
+      useEffect(() => {
+        const canvas = canvasRef.current;
+        const section = sectionRef.current;
+        if (!canvas || !section) return;
+
+        const gl = canvas.getContext('webgl2');
+        if (!gl) return;
+
+        const dpr = Math.max(1, 0.5 * window.devicePixelRatio);
+
+        const resize = () => {
+          canvas.width  = section.offsetWidth  * dpr;
+          canvas.height = section.offsetHeight * dpr;
+          gl.viewport(0, 0, canvas.width, canvas.height);
+        };
+        resize();
+
+        const compile = (type, src) => {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return s;
+        };
+
+        const vs = compile(gl.VERTEX_SHADER,
+          `#version 300 es\nprecision highp float;\nin vec4 position;\nvoid main(){gl_Position=position;}`);
+        const fs = compile(gl.FRAGMENT_SHADER, PRICING_SHADER);
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs); gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,1,-1,-1,1,1,1,-1]), gl.STATIC_DRAW);
+        const pos = gl.getAttribLocation(prog, 'position');
+        gl.enableVertexAttribArray(pos);
+        gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+
+        const uRes  = gl.getUniformLocation(prog, 'resolution');
+        const uTime = gl.getUniformLocation(prog, 'time');
+
+        let raf;
+        const render = (now = 0) => {
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.useProgram(prog);
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.uniform2f(uRes, canvas.width, canvas.height);
+          gl.uniform1f(uTime, now * 1e-3);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          raf = requestAnimationFrame(render);
+        };
+        render(0);
+
+        const ro = new ResizeObserver(resize);
+        ro.observe(section);
+
+        return () => {
+          cancelAnimationFrame(raf);
+          ro.disconnect();
+          gl.deleteProgram(prog);
+        };
+      }, []);
+    }
+
+    /* ── Pricing ──────────────────────────────────────────────────────── */
+    function Pricing() {
+      const canvasRef = useRef(null);
+      const sectionRef = useRef(null);
+      usePricingShader(canvasRef, sectionRef);
+
+      return (
+        <section id="tarifs" ref={sectionRef} style={{ padding: '140px 0', background: 'var(--bg-1)', position: 'relative', overflow: 'hidden' }}>
+          <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.38, mixBlendMode: 'screen', pointerEvents: 'none' }} />
+          <div style={{ position: 'absolute', inset: 0, opacity: 0.4, background: 'radial-gradient(ellipse 800px 500px at 50% 0%, oklch(0.30 0.06 65 / 0.3) 0%, transparent 60%)' }}></div>
+          <div className="container" style={{ position: 'relative' }}>
+            <div style={{ textAlign: 'center', marginBottom: 64 }} className="reveal">
+              <span className="eyebrow">L'abonnement</span>
+              <h2 className="serif" style={{ fontSize: 'clamp(36px, 4vw, 54px)', fontWeight: 300, lineHeight: 1.1, margin: '20px 0 16px', letterSpacing: '-0.02em' }}>
+                Un seul plan, <span className="serif gold-text" style={{ fontStyle: 'italic' }}>sans surprises.</span>
+              </h2>
+              <p style={{ fontSize: 17, color: 'var(--text-mute)', maxWidth: 560, margin: '0 auto', lineHeight: 1.6 }}>
+                Un tarif unique, tout inclus. Sans engagement, résiliable en un clic.
+              </p>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'center' }} className="reveal">
+              <div className="shine-card" style={{ position: 'relative', width: '100%', maxWidth: 720, background: 'linear-gradient(180deg, oklch(0.21 0.014 60), oklch(0.17 0.012 60))', border: '1px solid oklch(0.40 0.06 65 / 0.5)', borderRadius: 12, padding: '52px 56px', boxShadow: '0 60px 120px -40px black, 0 1px 0 oklch(0.40 0.04 70) inset' }}>
+                <div style={{ position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)', padding: '6px 14px', fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', background: 'linear-gradient(180deg, oklch(0.86 0.115 80), oklch(0.72 0.125 68))', color: 'oklch(0.18 0.02 60)', borderRadius: 4 }}>LocaBoost Pro</div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, alignItems: 'start' }}>
+                  <div>
+                    <div className="serif" style={{ fontSize: 26, fontWeight: 400, letterSpacing: '-0.01em' }}>Pour les agences</div>
+                    <div style={{ fontSize: 14, color: 'var(--text-mute)', marginTop: 6 }}>et les gestionnaires locatifs</div>
+                    <div style={{ marginTop: 32, display: 'flex', alignItems: 'baseline', gap: 6 }}>
+                      <span className="serif gold-text" style={{ fontSize: 80, fontWeight: 300, lineHeight: 1, letterSpacing: '-0.04em' }}>199</span>
+                      <span className="serif" style={{ fontSize: 28, color: 'var(--text-mute)' }}>€</span>
+                      <span style={{ fontSize: 14, color: 'var(--text-dim)', marginLeft: 4 }}>/ mois HT</span>
+                    </div>
+                    <div className="mono" style={{ fontSize: 11, color: 'var(--text-dim)', marginTop: 10, letterSpacing: '0.04em' }}>Sans engagement · Résiliable à tout moment</div>
+                    <a href="https://buy.stripe.com/6oU28rfQIgXl1G9bHj3Je03" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ marginTop: 36, width: '100%', justifyContent: 'center' }}>
+                      Démarrer l'essai gratuit de 14 jours
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    </a>
+                    <div style={{ fontSize: 12, color: 'var(--text-dim)', textAlign: 'center', marginTop: 12 }}>Résiliable avant la fin du trial — 0€ débité</div>
+                  </div>
+                  <div>
+                    <span className="mono" style={{ fontSize: 11, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.16em' }}>Tout inclus</span>
+                    <div style={{ marginTop: 18 }}>
+                      {['Dossiers illimités', 'Comptes négociateurs illimités', 'Tableau de bord multi-biens', 'Rapport PDF en marque blanche', 'Détection de fraude documentaire', 'Lien candidat sans inscription', 'API & intégrations CRM', 'Support dédié sous 2 h ouvrées'].map(f => (
+                        <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '7px 0' }}>
+                          <span style={{ color: 'var(--gold)', flexShrink: 0 }}><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7 L6 10 L12 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
+                          <span style={{ fontSize: 14, color: 'var(--text)' }}>{f}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style={{ textAlign: 'center', marginTop: 48, fontSize: 13, color: 'var(--text-mute)' }} className="reveal">
+              Vous gérez plus de 1 000 lots ? <a href="mailto:contact@locaboost-immo.fr?subject=Tarif%20r%C3%A9seau%20LocaBoost%20Pro" style={{ color: 'var(--gold)', borderBottom: '1px solid currentColor' }}>Contactez-nous</a> pour un tarif réseau.
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ── FAQ ──────────────────────────────────────────────────────────── */
+    function FAQ() {
+      const [open, setOpen] = useState(0);
+      const items = [
+        { q: "Combien de temps faut-il pour traiter un dossier ?", a: "En moyenne 90 secondes entre le dépôt par le candidat et l'apparition du score dans votre tableau de bord. La détection des pièces, l'analyse OCR et le calcul du score se font en parallèle." },
+        { q: "Comment LocaBoost respecte-t-il le RGPD ?", a: "Tous les documents sont hébergés sur des serveurs français (Scaleway, Paris). Ils sont chiffrés au repos et en transit, et automatiquement supprimés 48 heures après l'analyse. Le candidat signe un consentement explicite au moment du dépôt." },
+        { q: "Quelle est la fiabilité de la détection de fraude ?", a: "Notre IA est entraînée sur plus de 280 000 documents annotés. Précision mesurée à 99,2 % sur les bulletins de paie, 98,7 % sur les avis d'imposition. Les cas douteux sont systématiquement signalés en amber pour vérification humaine — l'IA ne décide jamais seule." },
+        { q: "Mon agence utilise Hektor / Apimo / Netty. Est-ce compatible ?", a: "Oui, des connecteurs natifs existent pour Hektor, Apimo, Netty et Périclès. L'intégration prend en moyenne 30 minutes et est offerte avec l'abonnement. Pour d'autres logiciels, notre API REST permet une connexion sur-mesure." },
+        { q: "Y a-t-il un engagement de durée ?", a: "Aucun. L'abonnement est mensuel, résiliable depuis votre tableau de bord en un clic, sans justification. Si vous résiliez en cours de mois, le mois entamé reste dû mais aucun prélèvement supplémentaire ne sera effectué." },
+        { q: "Le PDF est-il vraiment en marque blanche ?", a: "Oui. Vous configurez votre logo, vos couleurs, votre pied de page une fois pour toutes. Tous les rapports générés portent ensuite votre identité — LocaBoost n'apparaît nulle part dans le document transmis au bailleur." },
+      ];
+      return (
+        <section style={{ padding: '140px 0' }}>
+          <div className="container" style={{ maxWidth: 920 }}>
+            <div style={{ marginBottom: 56, textAlign: 'center' }} className="reveal">
+              <span className="eyebrow">Questions fréquentes</span>
+              <h2 className="serif" style={{ fontSize: 'clamp(36px, 4vw, 54px)', fontWeight: 300, lineHeight: 1.1, margin: '20px 0 0', letterSpacing: '-0.02em' }}>
+                On a sans doute déjà <span className="serif gold-text" style={{ fontStyle: 'italic' }}>répondu.</span>
+              </h2>
+            </div>
+            <div className="reveal">
+              {items.map((it, i) => (
+                <div key={i} style={{ borderTop: '1px solid var(--line-soft)', borderBottom: i === items.length - 1 ? '1px solid var(--line-soft)' : 'none' }}>
+                  <button onClick={() => setOpen(open === i ? -1 : i)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', padding: '24px 0', textAlign: 'left' }}>
+                    <span className="serif" style={{ fontSize: 19, fontWeight: 400 }}>{it.q}</span>
+                    <span style={{ width: 28, height: 28, borderRadius: 99, border: '1px solid var(--line)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold)', flexShrink: 0, transform: open === i ? 'rotate(45deg)' : 'none', transition: 'transform .3s' }}>
+                      <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1 V10 M1 5.5 H10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>
+                    </span>
+                  </button>
+                  <div style={{ maxHeight: open === i ? 200 : 0, overflow: 'hidden', transition: 'max-height .4s ease' }}>
+                    <p style={{ fontSize: 15, color: 'var(--text-mute)', lineHeight: 1.65, paddingBottom: 24, paddingRight: 60, margin: 0 }}>{it.a}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ── Footer (+ CTA démo) ──────────────────────────────────────────── */
+    function Footer() {
+      return (
+        <>
+          <section id="demo" style={{ padding: '0 0 120px', position: 'relative' }}>
+            <div className="container">
+              <div style={{ padding: '80px 64px', borderRadius: 12, position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, oklch(0.22 0.020 65), oklch(0.16 0.012 60))', border: '1px solid oklch(0.40 0.06 65 / 0.4)' }} className="reveal">
+                <div style={{ position: 'absolute', inset: 0, opacity: 0.6, background: 'radial-gradient(ellipse 600px 400px at 80% 50%, oklch(0.40 0.10 65 / 0.4) 0%, transparent 60%)' }}></div>
+                <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 64, alignItems: 'center' }}>
+                  <div>
+                    <span className="eyebrow">Démo personnalisée</span>
+                    <h3 className="serif" style={{ fontSize: 'clamp(32px, 3.6vw, 46px)', fontWeight: 300, lineHeight: 1.1, margin: '20px 0 16px', letterSpacing: '-0.02em' }}>
+                      Vingt minutes pour voir<br/>
+                      <span className="serif gold-text" style={{ fontStyle: 'italic' }}>si c'est pour vous.</span>
+                    </h3>
+                    <p style={{ fontSize: 16, color: 'var(--text-mute)', maxWidth: 480, lineHeight: 1.6 }}>
+                      Un de nos consultants vous montre la plateforme avec vos propres dossiers types, configure votre rapport PDF aux couleurs de votre agence, et répond à toutes vos questions.
+                    </p>
+                    <div style={{ display: 'flex', gap: 14, marginTop: 32, flexWrap: 'wrap' }}>
+                      <a href="mailto:contact@locaboost-immo.fr?subject=Demande%20de%20d%C3%A9mo%20LocaBoost%20Pro&body=Bonjour%2C%0A%0AJe%20souhaite%20r%C3%A9server%20un%20cr%C3%A9neau%20pour%20une%20d%C3%A9mo%20de%2020%20min.%0A%0AAgence%20%3A%0ANom%20%3A%0AT%C3%A9l%20%3A%0ADisponibilit%C3%A9s%20%3A" className="btn-primary">
+                        Choisir un créneau
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                      </a>
+                      <a href="mailto:contact@locaboost-immo.fr" className="btn-ghost">
+                        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 3 C2 2 3 1.5 4 1.5 L5 4 L4 5 C5 7 6 8 8 9 L9 8 L11.5 9 C11.5 10 11 11 10 11 C5.5 11 2 7.5 2 3 Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/></svg>
+                        contact@locaboost-immo.fr
+                      </a>
+                    </div>
+                  </div>
+                  <div style={{ background: 'oklch(0.18 0.012 60 / 0.7)', backdropFilter: 'blur(10px)', border: '1px solid var(--line-soft)', borderRadius: 8, padding: 28 }}>
+                    <div className="mono" style={{ fontSize: 11, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.14em', marginBottom: 18 }}>Au programme</div>
+                    {[
+                      ['00:00', 'Vos enjeux & volume de dossiers'],
+                      ['05:00', 'Démo live avec vos dossiers types'],
+                      ['12:00', 'Configuration du rapport PDF'],
+                      ['18:00', 'Tarif & période d\'essai gratuite'],
+                    ].map(([t, l], i) => (
+                      <div key={i} style={{ display: 'flex', gap: 16, padding: '11px 0', borderTop: i === 0 ? 'none' : '1px solid var(--line-soft)' }}>
+                        <span className="mono" style={{ fontSize: 11, color: 'var(--text-dim)', minWidth: 42, paddingTop: 2 }}>{t}</span>
+                        <span style={{ fontSize: 14, color: 'var(--text)' }}>{l}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <footer style={{ borderTop: '1px solid var(--line-soft)', padding: '64px 0 40px', background: 'var(--bg-0)' }}>
+            <div className="container">
+              <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 1fr 1fr', gap: 48, marginBottom: 56 }}>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <Logo />
+                    <span className="serif" style={{ fontSize: 20, fontWeight: 500 }}>LocaBoost</span>
+                  </div>
+                  <p style={{ fontSize: 13.5, color: 'var(--text-mute)', maxWidth: 320, marginTop: 16, lineHeight: 1.6 }}>
+                    L'analyse IA des dossiers de location pour les professionnels de l'immobilier. Édité en France, hébergé en France.
+                  </p>
+                </div>
+                {[
+                  { t: 'Produit',  l: ['Fonctionnement', 'Scoring IA', 'Tarifs', 'API & intégrations', 'Sécurité'] },
+                  { t: 'Société',  l: ['Contact'] },
+                  { t: 'Légal',    l: ['CGU', 'CGV', 'Politique RGPD', 'Mentions légales', 'Sous-traitance'] },
+                ].map(col => (
+                  <div key={col.t}>
+                    <div className="mono" style={{ fontSize: 11, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.14em', marginBottom: 18 }}>{col.t}</div>
+                    {col.l.map(l => (
+                      <a key={l} href="#" style={{ display: 'block', padding: '6px 0', fontSize: 13.5, color: 'var(--text-mute)' }}>{l}</a>
+                    ))}
+                  </div>
+                ))}
+              </div>
+              <div style={{ borderTop: '1px solid var(--line-soft)', paddingTop: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+                <div className="mono" style={{ fontSize: 11, color: 'var(--text-dim)' }}>© 2026 LocaBoost · contact@locaboost-immo.fr</div>
+                <div style={{ display: 'flex', gap: 20, fontSize: 12, color: 'var(--text-dim)' }}>
+                  <span>Hébergé en France</span><span>·</span><span>RGPD compliant</span><span>·</span><span>ISO 27001</span>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </>
+      );
+    }
+
+    /* ── App ──────────────────────────────────────────────────────────── */
+    function App() {
+      useEffect(() => {
+        // Reveal fade-in
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        // 3D scroll tilt — rotateX 12° → 0° au fil du scroll
+        const sections = document.querySelectorAll('section');
+        const onScroll = () => {
+          const vh = window.innerHeight;
+          sections.forEach(section => {
+            const top = section.getBoundingClientRect().top;
+            const progress = Math.max(0, Math.min(1, (vh - top) / (vh * 0.7)));
+            const rx = 12 * (1 - progress);
+            section.style.transform = rx > 0.05
+              ? `perspective(1400px) rotateX(${rx.toFixed(2)}deg)`
+              : '';
+          });
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        return () => {
+          io.disconnect();
+          window.removeEventListener('scroll', onScroll);
+        };
+      }, []);
+
+      return (
+        <>
+          <Nav />
+          <Hero />
+          <Dashboard />
+          <Problem />
+          <HowItWorks />
+          <Features />
+          <Scoring />
+          <Calculator />
+          <Testimonials />
+          <Pricing />
+          <FAQ />
+          <Footer />
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
